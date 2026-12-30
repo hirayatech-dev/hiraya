@@ -1,0 +1,14 @@
+{
+  "frames": [
+    {
+      "time": 0.5,
+      "pose": "listen left 10"
+    },
+    {
+      "time": 3.0,
+      "pose": "listen left 10"
+    }
+  ],
+  "say": "",
+  "say_at": 0.0
+}

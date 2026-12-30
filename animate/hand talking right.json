@@ -1,0 +1,38 @@
+{
+  "frames": [
+    {
+      "time": 0.5,
+      "pose": "hand talk right 00"
+    },
+    {
+      "time": 1.0,
+      "pose": "hand talk right 10"
+    },
+    {
+      "time": 1.5,
+      "pose": "hand talk right 20"
+    },
+    {
+      "time": 2.0,
+      "pose": "hand talk right 10"
+    },
+    {
+      "time": 2.5,
+      "pose": "hand talk right 20"
+    },
+    {
+      "time": 3.0,
+      "pose": "hand talk right 10"
+    },
+    {
+      "time": 3.5,
+      "pose": "hand talk right 20"
+    },
+    {
+      "time": 4.0,
+      "pose": "hand talk right 00"
+    }
+  ],
+  "say": "",
+  "say_at": 0.0
+}

@@ -1,0 +1,9 @@
+# Project Hiraya libraries. Use Python 3.13 (3.15 was too new for faster-whisper in Dec 2026).
+# Install inside the project's .venv:
+#   py -3.13 -m venv .venv
+#   .venv\Scripts\pip install -r requirements.txt
+# Pinned 2026-12-16 from a working install (their own dependencies are chosen by pip).
+
+sounddevice==0.5.6       # records from the microphone
+faster-whisper==1.2.1    # offline speech to text (the model downloads once, on first run)
+# Optional voice (GPL-3.0, runs as a separate program): pip install piper-tts==1.9.2

@@ -1,0 +1,41 @@
+{
+  "angles": {
+    "thigh_r_front": 1.0,
+    "chest_front": -23.0,
+    "arm_l_front": 88.0,
+    "head_front": -35.0,
+    "forearm_r_front": 4.0,
+    "abdomen_front": -14.0,
+    "leg_r_front": 5.0,
+    "leg_l_front": -4.0,
+    "forearm_l_front": 32.0,
+    "hand_l_down": 4.0,
+    "foot_r_front": -2.0,
+    "arm_r_front": -50.0
+  },
+  "moves": {
+    "brow_r_front": [
+      -0.13,
+      -0.52
+    ],
+    "brow_l_front": [
+      0.13,
+      -0.52
+    ]
+  },
+  "body": [
+    0.0,
+    0.0
+  ],
+  "looks": [
+    "mouth_open"
+  ],
+  "front": [
+    "forearm_l_front",
+    "forearm_r_front",
+    "hand_l_down",
+    "hand_r_down"
+  ],
+  "top": "r",
+  "leg": "r"
+}

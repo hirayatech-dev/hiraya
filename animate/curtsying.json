@@ -1,0 +1,34 @@
+{
+  "frames": [
+    {
+      "time": 0.5,
+      "pose": "curtsy 00"
+    },
+    {
+      "time": 1.0,
+      "pose": "curtsy 10"
+    },
+    {
+      "time": 1.5,
+      "pose": "curtsy 20"
+    },
+    {
+      "time": 2.01,
+      "pose": "curtsy 30"
+    },
+    {
+      "time": 2.5,
+      "pose": "curtsy 20"
+    },
+    {
+      "time": 3.0,
+      "pose": "curtsy 10"
+    },
+    {
+      "time": 3.5,
+      "pose": "curtsy 00"
+    }
+  ],
+  "say": "",
+  "say_at": 0.0
+}

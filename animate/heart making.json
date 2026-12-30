@@ -1,0 +1,26 @@
+{
+  "frames": [
+    {
+      "time": 0.0,
+      "pose": "heart 00"
+    },
+    {
+      "time": 0.5,
+      "pose": "heart 10"
+    },
+    {
+      "time": 1.0,
+      "pose": "heart 20"
+    },
+    {
+      "time": 2.0,
+      "pose": "heart 20"
+    },
+    {
+      "time": 2.5,
+      "pose": "heart 10"
+    }
+  ],
+  "say": "",
+  "say_at": 0.0
+}

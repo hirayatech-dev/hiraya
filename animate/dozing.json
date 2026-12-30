@@ -1,0 +1,70 @@
+{
+  "frames": [
+    {
+      "time": 0.0,
+      "pose": "doze 00"
+    },
+    {
+      "time": 0.5,
+      "pose": "doze 10"
+    },
+    {
+      "time": 1.0,
+      "pose": "doze 20"
+    },
+    {
+      "time": 1.49,
+      "pose": "doze 30"
+    },
+    {
+      "time": 2.0,
+      "pose": "doze 40"
+    },
+    {
+      "time": 2.5,
+      "pose": "doze 30"
+    },
+    {
+      "time": 3.0,
+      "pose": "doze 20"
+    },
+    {
+      "time": 3.5,
+      "pose": "doze 30"
+    },
+    {
+      "time": 4.0,
+      "pose": "doze 40"
+    },
+    {
+      "time": 4.5,
+      "pose": "doze 30"
+    },
+    {
+      "time": 5.0,
+      "pose": "doze 40"
+    },
+    {
+      "time": 5.51,
+      "pose": "doze 50"
+    },
+    {
+      "time": 5.6,
+      "pose": "doze 60"
+    },
+    {
+      "time": 6.0,
+      "pose": "doze 70"
+    },
+    {
+      "time": 6.5,
+      "pose": "doze 80"
+    },
+    {
+      "time": 7.01,
+      "pose": "doze 90"
+    }
+  ],
+  "say": "",
+  "say_at": 0.0
+}
