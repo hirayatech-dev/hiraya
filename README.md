@@ -362,5 +362,5 @@ The parts the assistant uses are not included here and have their own licences; 
 | [`faster-whisper`](https://github.com/SYSTRAN/faster-whisper) | Speech to text | MIT |
 | [Whisper models](https://github.com/openai/whisper) by OpenAI | Speech to text | MIT |
 | `sounddevice` | Recording | MIT |
-| `piper-tts` (optional) | Voice | GPL-3.0; the assistant runs it as a separate program |
-| Piper voices (optional) | Voice | Differs from voice to voice; read each voice's card |
+| [`piper-tts`](https://github.com/OHF-Voice/piper1-gpl) (optional) | Voice | GPL-3.0; the assistant runs it as a separate program |
+| [Piper voices](https://huggingface.co/rhasspy/piper-voices) (optional) | Voice | Differs from voice to voice; read each voice's card. [Listen to samples](https://rhasspy.github.io/piper-samples/) |
