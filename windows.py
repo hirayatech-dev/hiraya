@@ -18,6 +18,12 @@ KEYS = {f"F{n}": 0x6F + n for n in range(1, 13)}            # names for the "hot
 KEYS.update({"PAUSE": 0x13, "SCROLLLOCK": 0x91})
 VK_CONTROL, VK_V = 0x11, 0x56
 
+# Windows' own programs, with their full path. By name alone, Windows would look in the current folder
+# before its system folder, and the hooks run in whatever folder Claude Code is open in
+SYSTEM32 = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
+TASKKILL = os.path.join(SYSTEM32, "taskkill.exe")
+POWERSHELL = os.path.join(SYSTEM32, "WindowsPowerShell", "v1.0", "powershell.exe")
+
 # PowerShell loads Windows' speech engine. The text and voice name are passed
 # through environment variables, so quotes in a sentence cannot break the command.
 SPEECH_SCRIPT = """
@@ -170,7 +176,7 @@ def kill_tree(pid):
     - the voice (voice.py), from hooks\\.speaking.pid: common.stop_speaking() checks when it started
     - the avatar (orb.py), from hooks\\.orb.pid: hiraya.close_orb() checks that it is open
     - the listener (listen.py), from hooks\\.hiraya.pid: hiraya.stop() checks that it is running"""
-    return subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True,
+    return subprocess.run([TASKKILL, "/PID", str(pid), "/T", "/F"], capture_output=True,
                           creationflags=NO_WINDOW).returncode == 0
 
 
@@ -273,7 +279,7 @@ def press(*vks):
 
 def paste(text):
     """Put text on the clipboard and press Ctrl+V in the focused window (no Enter)."""
-    subprocess.run(["powershell", "-NoProfile", "-Command", "Set-Clipboard -Value $env:HIRAYA_TEXT"],
+    subprocess.run([POWERSHELL, "-NoProfile", "-Command", "Set-Clipboard -Value $env:HIRAYA_TEXT"],
                    env={**os.environ, "HIRAYA_TEXT": text}, check=True, creationflags=NO_WINDOW)
     time.sleep(0.05)
     press(VK_CONTROL, VK_V)
@@ -292,6 +298,6 @@ def play(wav):
 
 def sapi(**env):
     """Run Windows' speech engine: HIRAYA_TEXT, HIRAYA_VOICE, HIRAYA_RATE, or HIRAYA_LIST."""
-    return subprocess.run(["powershell", "-NoProfile", "-Command", SPEECH_SCRIPT],
+    return subprocess.run([POWERSHELL, "-NoProfile", "-Command", SPEECH_SCRIPT],
                           env={**os.environ, **env}, capture_output=True, text=True,
                           creationflags=NO_WINDOW)    # no blank window when she has none

@@ -26,8 +26,9 @@ A spoken command must match one of its phrases. If it does not, the message goes
 
 It can. What you say becomes a message to Claude Code, and Claude Code can change and delete files. The assistant tells Claude that a message was spoken and to confirm before editing or deleting, but that is an instruction, not a lock. So:
 
-- Keep Claude Code's permission questions on. Avoid modes that skip them while you use your voice.
-- Leave `autosend` on `false` to read each message before you press Enter, especially if you allow your Claude Code to modify your files.
+- Keep Claude Code's permission questions on if you can. Never use bypass permissions mode with your voice. If you use auto mode, set up deny rules first and keep backups.
+- If you'd rather not set up rules (not recommended), leave auto mode off.
+- Leave `autosend` on `false` to read each message before you press Enter, especially if you allow Claude Code to modify your files.
 - Keep backups, or use git, for anything you would miss.
 
 ## Privacy and cost
@@ -111,16 +112,35 @@ Each command says which avatars it is for. `bounce` moves a picture or the orb, 
 
 ### Why a desktop assistant?
 
-There is a saying that laziness is the father of innovation. But kidding aside, using this helps me organize my ideas for some personal projects while I do other tasks, since I might forget about them if I don't jot them down.
+There is a saying that laziness is the father of innovation. But kidding aside, using this helps me make code changes for some personal projects and organize my ideas while I do other tasks, since I might forget those ideas if I don't jot them down.
 
-But since I had fun during development, the features kept on creeping in (scope creep!) until it ended up as what you see in the screenshots in the README.
+But I had fun during development, so the features kept on increasing (scope creep!) until the app ended up as what you see in the screenshots in the README.
 
 ### Why 'Hiraya'?
 
-Hiraya is a word from the Philippines which means 'imagination'. I like the word and also think that software development and imagination can go hand in hand.
+Hiraya is a word from the Philippines which means 'imagination'. I am fond of the word and also think that software development and imagination can go hand in hand.
 
 ### Any problems with using the desktop assistant?
 
-Since English is not my primary language, the app sometimes hears my diction differently. But Claude mostly understands my intention from the context. When words are transcribed out of context, the hooks in the assistant have it confirm my intention before acting on the instructions. 
+Since English is not my primary language, the app sometimes mishears my pronunciation. But Claude mostly understands my intention from the context. When a transcribed word doesn't fit the context, the assistant's hooks have Claude confirm my intention before acting on my instructions.
 
-In my personal setup, I use auto mode, and I haven't had any problems using the desktop assistant. The allow and deny lists in my Claude settings.json are set up so that even in auto mode, it is much less likely to accidentally harm my machine.
+In my personal setup, I use auto mode, and I haven't had any problems using the desktop assistant, aside from it occasionally confirming what I meant. The allow and deny lists in my Claude settings.json are set up so that even in auto mode, it is much less likely to accidentally harm my machine.
+
+### Will this get updated?
+
+This is a side project that I made to help me with my other personal projects. I'll probably release updates if there are breaking changes, such as a Claude Code update that breaks the assistant. Since I'll be fixing it on my end anyway, I might as well push the fix. I use it often, so I'll notice quickly if something breaks. There may also be some updates to the art assets, but there's no definite time for when that will happen.
+
+Non-breaking updates are not guaranteed, though, as I feel this release is complete enough to stand as an MVP.
+
+### Work distribution
+
+| Role | Who |
+|---|---|
+| Product owner | Manny |
+| Design and art team | Manny |
+| Developer | Claude Code |
+| QA/Tester | Manny |
+| Code reviewer | Manny |
+
+I reviewed the code, but I haven't used Python professionally, so I might have missed something. I also had Claude Code do a security audit of the main parts of the code, and the issues that needed fixing were fixed. Still, as a general rule, you should review anything you download from the internet before you run it.
+

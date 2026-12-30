@@ -4,7 +4,7 @@ Hiraya is a desktop assistant for [Claude Code](https://claude.com/claude-code).
 
 > **You can change the name:** set `"name"` in `settings.json` to one that is easy for you, and the wake phrase follows it ("hey Hiraya" becomes "hey" and your name). You can also hold the hotkey (F8) and speak without saying any name.
 
-![The avatar beside Claude Code in a terminal, after the assistant's introduction](images/hiraya-introduction.png)
+https://github.com/user-attachments/assets/4a2f96d1-0f09-458a-91cb-174da8116c2d
 
 Questions? See the [FAQ](FAQ.md).
 
@@ -22,7 +22,7 @@ Questions? See the [FAQ](FAQ.md).
 
 Stuck? Open this folder in Claude Code and ask it to help you install.
 
-1. Put this folder where it will stay. Use a path without spaces, such as `C:\Tools\ProjectHiraya`.
+1. Put this folder where it will stay. Use a path without spaces inside your own user folder, such as `C:\Users\you\ProjectHiraya` (here and below, put your user folder's name in place of `you`). A folder made directly under `C:\` can usually be changed by other accounts on the PC.
 2. In the folder, make its virtual environment and install the libraries:
 
    ```
@@ -31,32 +31,34 @@ Stuck? Open this folder in Claude Code and ask it to help you install.
    ```
 
 3. Copy `settings.example.json` to `settings.json`.
-4. Copy `skills\hiraya\SKILL.md` to `%USERPROFILE%\.claude\skills\hiraya\SKILL.md`, and in the copy replace every `{HIRAYA_DIR}` with the folder's path, written with `/` (`C:/Tools/ProjectHiraya`).
+4. Copy `skills\hiraya\SKILL.md` to `%USERPROFILE%\.claude\skills\hiraya\SKILL.md`, and in the copy replace every `{HIRAYA_DIR}` with the folder's path, written with `/` (`C:/Users/you/ProjectHiraya`).
 5. Add these hooks to `%USERPROFILE%\.claude\settings.json`, with your own path, alongside any you already have.
 
    ```json
    {
      "hooks": {
        "UserPromptSubmit": [
-         {"hooks": [{"type": "command", "command": "python", "args": ["C:\\Tools\\ProjectHiraya\\hooks\\prompt_hook.py"], "timeout": 10}]}
+         {"hooks": [{"type": "command", "command": "python", "args": ["C:\\Users\\you\\ProjectHiraya\\hooks\\prompt_hook.py"], "timeout": 10}]}
        ],
        "PreCompact": [
-         {"hooks": [{"type": "command", "command": "python", "args": ["C:\\Tools\\ProjectHiraya\\hooks\\prompt_hook.py"], "timeout": 10}]}
+         {"hooks": [{"type": "command", "command": "python", "args": ["C:\\Users\\you\\ProjectHiraya\\hooks\\prompt_hook.py"], "timeout": 10}]}
        ],
        "SessionStart": [
-         {"matcher": "compact", "hooks": [{"type": "command", "command": "python", "args": ["C:\\Tools\\ProjectHiraya\\hooks\\prompt_hook.py"], "timeout": 10}]}
+         {"matcher": "compact", "hooks": [{"type": "command", "command": "python", "args": ["C:\\Users\\you\\ProjectHiraya\\hooks\\prompt_hook.py"], "timeout": 10}]}
        ],
        "Stop": [
-         {"hooks": [{"type": "command", "command": "python", "args": ["C:\\Tools\\ProjectHiraya\\hooks\\speak_reply.py"], "timeout": 10}]}
+         {"hooks": [{"type": "command", "command": "python", "args": ["C:\\Users\\you\\ProjectHiraya\\hooks\\speak_reply.py"], "timeout": 10}]}
        ],
        "Notification": [
-         {"matcher": "permission_prompt", "hooks": [{"type": "command", "command": "python", "args": ["C:\\Tools\\ProjectHiraya\\hooks\\notify_hook.py"], "timeout": 10}]}
+         {"matcher": "permission_prompt", "hooks": [{"type": "command", "command": "python", "args": ["C:\\Users\\you\\ProjectHiraya\\hooks\\notify_hook.py"], "timeout": 10}]}
        ]
      }
    }
    ```
 
 6. Start Claude Code and type `/hiraya`. The first start downloads the speech model, so it takes longer. If the assistant reports that it did not start, run `/hiraya --logs` and read today's log.
+
+   ![The avatar beside Claude Code in a terminal, after the assistant's introduction](images/hiraya-introduction.png)
 
 ### A nicer voice (optional)
 
