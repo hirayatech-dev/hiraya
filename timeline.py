@@ -24,6 +24,7 @@ class Timeline:
         self.frames, self.saved, self.name = [], [], None
         self.line, self.saved_line = ("", 0.0), ("", 0.0)       # what she says, and when
         self.saved_phrases = ""                                 # what you say to see it
+        self.saved_command = ""                                 # the file name of its command
         self.said = None                        # the line that is being said while playing
         self.chosen = None                      # the number of the chosen frame
         self.now = 0.0                          # where the playhead is, in seconds
@@ -95,9 +96,14 @@ class Timeline:
         bar.pack(fill="x")
         self.track.configure(xscrollcommand=bar.set)
 
-        # row 3: what you say to start it
+        # row 3: the command's file name, and what you say to start it
         row = ttk.Frame(strip)
         row.pack(fill="x", pady=(4, 0))
+        ttk.Label(row, text="Command").pack(side="left")
+        self.command = ttk.Entry(row, width=22)
+        self.command.pack(side="left", padx=(4, 0))
+        self.command.bind("<KeyRelease>", lambda e: self.show_title())
+        ttk.Label(row, text=".py").pack(side="left", padx=(0, 12))
         ttk.Label(row, text="You say").pack(side="left")
         self.phrases = ttk.Entry(row)
         self.phrases.pack(side="left", fill="x", expand=True, padx=4)
@@ -185,8 +191,8 @@ class Timeline:
         self.remover.pack(side="left")
 
     def changed(self):
-        return ((self.frames, self.line, animations.tidy(self.phrases.get()))
-                != (self.saved, self.saved_line, self.saved_phrases))
+        return ((self.frames, self.line, animations.tidy(self.phrases.get()), self.command.get().strip())
+                != (self.saved, self.saved_line, self.saved_phrases, self.saved_command))
 
     def line_typed(self):
         at = self.typed_time(self.words_at)
@@ -202,10 +208,14 @@ class Timeline:
         self.words_at.set(f"{line[1]:.2f}")
 
     def show_phrases(self, name):
-        """Show the phrases as the command file has them, and take them as saved."""
+        """Show the command's name and phrases as they are on disk, and take them as saved."""
         self.saved_phrases = animations.load_phrases(name) if name else ""
         self.phrases.delete(0, "end")
         self.phrases.insert(0, self.saved_phrases)
+
+        self.saved_command = animations.load_command(name) if name else ""
+        self.command.delete(0, "end")
+        self.command.insert(0, self.saved_command)
 
     # --- the poses on the track ---
 
@@ -579,6 +589,7 @@ class Timeline:
             return False
 
         typed, copied = animations.tidy(self.phrases.get()), name != self.name
+        command = self.command.get().strip()
         try:
             # the animation first, then its command, then the phrases in that command
             animations.save(name, self.frames, *self.line)
@@ -587,8 +598,16 @@ class Timeline:
             # a copy under another name does not take the phrases of the first one along
             if typed != self.saved_phrases and animations.command_state(name) == "ours":
                 animations.save_phrases(name, typed)
-            if copied or typed != self.saved_phrases:
-                self.show_phrases(name)
+
+            # a name typed in the Command box renames the file; an empty box leaves it as it is
+            if command and command != self.saved_command and animations.command_state(name) == "ours":
+                try:
+                    animations.rename_command(name, command)
+                except (OSError, ValueError) as e:
+                    messagebox.showerror("Command not renamed", f"The animation is saved.\n\n{e}", parent=self.root)
+
+            # also shows the file name a new command was given
+            self.show_phrases(name)
         except (OSError, ValueError) as e:
             messagebox.showerror("Not saved", str(e), parent=self.root)
             return False
@@ -644,7 +663,7 @@ class Timeline:
 
         if self.name and self.name not in animations.names():
             self.name, self.saved, self.saved_line = None, [], ("", 0.0)     # still on the track, as a new animation
-            self.saved_phrases = ""
+            self.saved_phrases = self.saved_command = ""
 
         self.show_names()
         self.refresh()

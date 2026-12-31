@@ -180,6 +180,33 @@ def save_command(name):
         f.write(COMMAND.format(name=name, phrase=phrase))
 
 
+def load_command(name):
+    """The name of the command that plays this animation, which is its file name without .py;
+    "" if there is none."""
+    try:
+        if command_state(name) == "ours":
+            return os.path.splitext(os.path.basename(command_path(name)))[0]
+    except (OSError, ValueError):
+        pass
+    return ""
+
+
+def rename_command(name, new):
+    """Give the command that plays this animation another name: its file is renamed, and what is
+    in it stays. Spaces become dashes. Raises ValueError when the name cannot be used."""
+    source = command_path(name)
+    target = os.path.join(user_commands.FOLDER, command_word(new) + ".py")
+
+    if os.path.normcase(source) == os.path.normcase(target):
+        return
+    if os.path.exists(target):
+        raise ValueError(f"There is already a command called {command_word(new)}.")
+    os.rename(source, target)
+
+    # lists and the menu show the "name" line, so it follows the file name
+    set_header(target, "name", command_word(new).replace("-", " "))
+
+
 def tidy(phrases):
     """What was typed as phrases, in the form the command file has them."""
     return ", ".join(p for p in (" ".join(p.split()) for p in phrases.split(",")) if p)
@@ -197,12 +224,16 @@ def load_phrases(name):
 
 def save_phrases(name, phrases):
     """Change only the phrases line at the top of the command that plays this animation."""
-    path = command_path(name)
+    set_header(command_path(name), "phrases", tidy(phrases))
+
+
+def set_header(path, key, value):
+    """Change only the "# key: value" line at the top of a command file; add it when it is missing."""
     with open(path, encoding="utf-8-sig") as f:
         lines = f.read().split("\n")
     top = next((i for i, line in enumerate(lines) if not line.startswith("#")), len(lines))
-    at = next((i for i in range(top) if lines[i][1:].partition(":")[0].strip().lower() == "phrases"), None)
-    new = f"# phrases: {tidy(phrases)}".rstrip()
+    at = next((i for i in range(top) if lines[i][1:].partition(":")[0].strip().lower() == key), None)
+    new = f"# {key}: {value}".rstrip()
     if at is None:
         lines.insert(0, new)
     else:
