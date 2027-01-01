@@ -621,7 +621,9 @@ def main():
         me = acting["me"]
         try:
             more = acting["module"].step(me, passed)
-            move(round(me.x), round(me.y), behind=me.hidden)
+            place = round(me.x), round(me.y)
+            if more is False or not full:       # with movable parts: moved below, with the picture
+                move(*place, behind=me.hidden)
         except Exception as e:
             running.write_log(f"command stopped: {e!r}\n")
             more = False
@@ -644,7 +646,8 @@ def main():
                 stop_play()
                 return
             window.show(picture.turn(shot, size, me.angle) if me.angle and me.pose is None
-                        else shot)
+                        else shot, place)
+            move(*place, behind=me.hidden)      # already there: this only puts it in front or behind
             acting["shown"] = None
             return
 

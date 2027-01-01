@@ -207,11 +207,13 @@ class Window:
         self.area, self.origin = wintypes.SIZE(size, size), wintypes.POINT(0, 0)
         self.blend = Blend(0, 0, 255, 1)
 
-    def show(self, pixels):
-        """Show a picture: premultiplied BGRA bytes, top row first."""
+    def show(self, pixels, place=None):
+        """Show a picture: premultiplied BGRA bytes, top row first. place (x, y) puts the window
+        there in the same step, so a moving avatar never shows the old picture at the new place."""
         # copy the pixels into the picture, then let Windows show it
         ctypes.memmove(self.bits, pixels, len(pixels))
-        self.user.UpdateLayeredWindow(self.window, None, None, ctypes.byref(self.area),
+        to = ctypes.byref(wintypes.POINT(*place)) if place else None
+        self.user.UpdateLayeredWindow(self.window, None, to, ctypes.byref(self.area),
                                       self.memory, ctypes.byref(self.origin), 0,
                                       ctypes.byref(self.blend), 2)     # per pixel
 
