@@ -147,6 +147,8 @@ class Rig:
                 parts[i] = part
 
         def place(part):
+            if part["name"] == "hair_b_front":       # the back hair is behind even those arms
+                return -2
             kind, side = limb(part["name"])
             if kind is None or front is not None and part["name"] not in front:
                 return 0 if kind is None else -1
