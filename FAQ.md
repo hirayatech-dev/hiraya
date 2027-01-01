@@ -126,6 +126,10 @@ Since English is not my primary language, the app sometimes mishears my pronunci
 
 In my personal setup, I use auto mode, and I haven't had any problems using the desktop assistant, aside from it occasionally confirming what I meant. The allow and deny lists in my Claude settings.json are set up so that even in auto mode, it is much less likely to accidentally harm my machine.
 
+### Has your token consumption increased?
+
+To be honest, I haven't noticed any change, though I am not a heavy user (I don't run out of tokens within the 5-hour window). So even with the small extra consumption to keep Claude Code always aware of the persona and animation commands, it is not that big of a change in my experience.
+
 ### Will this get updated?
 
 This is a side project that I made to help me with my other personal projects. I'll probably release updates if there are breaking changes, such as a Claude Code update that breaks the assistant. Since I'll be fixing it on my end anyway, I might as well push the fix. I use it often, so I'll notice quickly if something breaks. There may also be some updates to the art assets, but there's no definite time for when that will happen.
