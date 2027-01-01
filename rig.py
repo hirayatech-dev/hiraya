@@ -135,8 +135,8 @@ class Rig:
         return found
 
     def order(self, front=None, top=None, leg=None):
-        """The parts from back to front. front: the arm parts drawn over her body; an upper arm
-        that is not is just behind her chest, a forearm or hand behind all of her (None: as in
+        """The parts from back to front. front: the arm parts drawn over her body; one
+        that is not is behind all of her (None: as in
         rig.json). top: the side ("l", "r") whose arm is over that of the other side; leg: the
         same for the legs."""
         parts = list(self.parts)
@@ -149,7 +149,7 @@ class Rig:
         def place(part):
             kind, side = limb(part["name"])
             if kind is None or front is not None and part["name"] not in front:
-                return 0 if kind in (None, "arm") else -1
+                return 0 if kind is None else -1
             return {"arm": 2, "forearm": 4, "hand": 6}[kind] + (side == top)
         return parts if front is None else sorted(parts, key=place)
 
