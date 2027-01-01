@@ -40,12 +40,16 @@ SIDES = (("Upper arm", "arm_{}_front"), ("Forearm", "forearm_{}_front"), ("Hand"
 MOVABLE = {**{f"iris_{s}_front": (1.1, 0.7) for s in "lr"}, **{f"brow_{s}_front": (1.0, 1.0) for s in "lr"}}
 EYES, MOUTHS = ("open", "half", "closed", "happy"), ("smile", "closed", "half", "open", "happy")
 HANDS = ("palm_down", "palm_up", "fist", "one", "two", "three", "four", "five", "back_open", "back_closed",
-         "back_fist", "half_heart")
+         "back_fist", "half_heart",
+         "two_back", "relaxed")
+SIDEWAYS = ("front", "side")        # legs and shoes seen from the front or from the side
 FILED = {"back_open": "back"}       # names shown here that differ from those of the pictures and poses
 SHOWN = {filed: shown for shown, filed in FILED.items()}
 # list in the window -> the start of its look names, and the choice that needs no look
 PICTURES = (("Right eye", "eye_r_", EYES), ("Left eye", "eye_l_", EYES), ("Mouth", "mouth_", MOUTHS), ("Right hand", "hand_r_", HANDS),
-            ("Left hand", "hand_l_", HANDS))
+            ("Left hand", "hand_l_", HANDS),
+            ("Right lower leg", "leg_r_", SIDEWAYS), ("Left lower leg", "leg_l_", SIDEWAYS),
+            ("Right shoe", "foot_r_", SIDEWAYS), ("Left shoe", "foot_l_", SIDEWAYS))
 LABELS = {**{name: label for label, name in MIDDLE},
           **{name.format(s): f"{side} {label.lower()}" for label, name in SIDES
              for s, side in (("r", "Right"), ("l", "Left"))},
@@ -177,7 +181,7 @@ class Editor:
         box.pack(fill="x")
         self.choices = {}
         for row, (label, start, options) in enumerate(PICTURES):
-            ttk.Label(box, text=label, width=12).grid(row=row, column=0, sticky="w")
+            ttk.Label(box, text=label, width=15).grid(row=row, column=0, sticky="w")
             choice = ttk.Combobox(box, values=options, state="readonly", width=14)
             choice.grid(row=row, column=1, sticky="ew", pady=1)
             choice.bind("<<ComboboxSelected>>", lambda e, s=start: self.pick_look(s))
